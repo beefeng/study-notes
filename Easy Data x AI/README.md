@@ -2,6 +2,9 @@
 
 - [F0–F2：OpenClaw、大模型边界与 Agent 全景图](F0-F2-learning-notes.md)
 - [P1、D1、I3：场景识别、API 工程化与 SQL × AI](P1-D1-I3-learning-notes.md)
+- [P2、I2：Agentic RAG 产品设计与向量数据库](P2-I2-learning-notes.md)
+- [Task 4：统一 AI Native 数据层实战](task4-D2-I3-learning-notes.md)
+- [Task 5：Agent 记忆系统与 File SQL](task5-P3-I4-learning-notes.md)
 
 课程来源：[Datawhale 社区、OceanBase 社区及课程贡献者《Easy Data x AI》](https://github.com/datawhalechina/easy-data-x-ai)。笔记为学习整理与改写，原课插图保留原作内容，豆包能力图为自行整理。
 
