@@ -6,6 +6,7 @@
 - [Task 4：统一 AI Native 数据层实战](task4-D2-I3-learning-notes.md)
 - [Task 5：Agent 记忆系统与 File SQL](task5-P3-I4-learning-notes.md)
 - [Task 6：Agentic RAG 与 AI 列](task6-D3-I5-learning-notes.md)
+- [Task 7：Skill 管理与上下文工程](task7-P4-I6-learning-notes.md)
 
 课程来源：[Datawhale 社区、OceanBase 社区及课程贡献者《Easy Data x AI》](https://github.com/datawhalechina/easy-data-x-ai)。笔记为学习整理与改写，原课插图保留原作内容，豆包能力图为自行整理。
 
