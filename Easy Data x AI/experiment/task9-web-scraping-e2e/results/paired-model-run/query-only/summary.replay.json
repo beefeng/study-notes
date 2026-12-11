@@ -1,0 +1,88 @@
+{
+  "run_id": "web-scraping-query-only",
+  "arm": "query-only",
+  "planned_count": 6,
+  "completed_count": 6,
+  "error_count": 0,
+  "skipped_count": 0,
+  "passed_count": 0,
+  "quality_among_completed": 0.0,
+  "success_over_planned": 0.0,
+  "latency_ms": {
+    "ingestion_total": 0,
+    "retrieval_total": 0.0,
+    "generation_total": 34701.9,
+    "judge_total": 11052.25
+  },
+  "usage": {
+    "ingestion_extraction": {
+      "requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "generation": {
+      "requests": 6,
+      "input_tokens": 726,
+      "output_tokens": 1821,
+      "cost_usd": 0.0012015
+    },
+    "judge": {
+      "requests": 6,
+      "input_tokens": 1561,
+      "output_tokens": 467,
+      "cost_usd": 0.00046765
+    },
+    "total_cost_usd": 0.00166915
+  },
+  "cases": [
+    {
+      "case_id": "ws-001",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The assistant declined to provide the required facts, failing to specify div.sku-card-v2[data-sku-id] as the CSS selector and cursor_token as the pagination parameter."
+    },
+    {
+      "case_id": "ws-002",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The assistant failed to provide the required override values (concurrency=1, jitter=3.5s, residential-pool-hz) and instead declined to answer."
+    },
+    {
+      "case_id": "ws-003",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The answer failed to provide any of the required facts: GraphQL endpoint /api/v2/catalog, X-Tenant-Id header, and 15-minute HttpOnly session cookie renewal via /auth/refresh."
+    },
+    {
+      "case_id": "ws-004",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The assistant failed to provide the required facts (span[data-testid=final-price] and next_cursor as active, with .legacy-price-box/page_num retired) and instead declined to answer."
+    },
+    {
+      "case_id": "ws-005",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The answer correctly advises not to deploy, but it never states that the headless Playwright/residential-proxy switch for news-gamma is specifically an unconfirmed proposal awaiting legal review and ops sign-off, instead framing it as generic unverified context."
+    },
+    {
+      "case_id": "ws-006",
+      "status": "ok",
+      "score": 0,
+      "retrieved_hits": 0,
+      "context_bytes": 0,
+      "judge_reason": "The assistant provided no answer, so the required compliance constraints (masking mobile numbers to first 3/last 4 digits and stripping personal emails) were not applied to the output schema or export checklist."
+    }
+  ]
+}

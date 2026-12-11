@@ -1,0 +1,1 @@
+,powercontext.remember text='For shop-alpha catalog scraping after the December DOM redesign, use selector div.sku-card-v2[data-sku-id] for product cards and paginate with cursor_token instead of page numbers.' kind='work-handoff' reason='Web scraping case ws-001 (debug-agent @ 2026-12-08T10:15:00+08:00)'

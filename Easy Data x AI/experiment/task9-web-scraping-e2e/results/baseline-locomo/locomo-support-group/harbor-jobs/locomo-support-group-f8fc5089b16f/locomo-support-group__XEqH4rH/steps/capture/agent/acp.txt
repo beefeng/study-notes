@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/installed-agent/acp_runner.py", line 16, in <module>
+    from acp import PROTOCOL_VERSION, RequestError, spawn_agent_process, text_block
+ImportError: cannot import name 'text_block' from 'acp' (/opt/harbor-acp-venv/lib/python3.12/site-packages/acp/__init__.py)

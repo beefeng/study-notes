@@ -1,0 +1,39 @@
+schema: powercontext.e2e-task/v1
+id: web-scrape-selector-handoff
+categories:
+- acceptance
+- web-scraping
+- batch:web-scraping
+provenance:
+  source: ../web-scraping-e2e/source/scraping-incidents.json
+  revision: 185bbd5009279514ef66a1825717fc3671fcc0af985d12d0ab9bf59bdf1a1080
+  selection: web-scraping-v1/work-handoff
+  case_ids:
+  - ws-001
+  - ws-001-e1
+dataset:
+  path: ../web-scraping-e2e/harbor-tasks
+  task_id: web-scrape-selector-handoff
+  checksum: a4cc46bc461836cad83b6919dc5ab348b8535fb7f5acf3802b33f39d6bc5beb7
+execution:
+  type: bub
+  model: false
+  max_steps: 10
+  max_tokens: 4096
+evaluation:
+  expected_memory: &id001
+  - div.sku-card-v2[data-sku-id]
+  - cursor_token
+  probes:
+  - id: web-scrape-selector-handoff-primary
+    query: What CSS selector and pagination parameter should the scraper use for shop-alpha
+      catalog pages?
+    expected_context: *id001
+    forbidden_context:
+    - .legacy-item-row
+  - id: unrelated-checkout-abstention
+    query: What payment risk rule applies to checkout settlements?
+    forbidden_context:
+    - div.sku-card-v2[data-sku-id]
+  thresholds:
+    probe_coverage: 1

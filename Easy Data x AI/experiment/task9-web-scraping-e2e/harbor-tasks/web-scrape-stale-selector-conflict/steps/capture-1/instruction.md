@@ -1,0 +1,1 @@
+,powercontext.remember text='Initial mall-omega price scraper rule: extract prices from .legacy-price-box and paginate using page_num.' kind='decision-revision-conflict' reason='Web scraping case ws-004 event ws-004-e1 (superseded)'

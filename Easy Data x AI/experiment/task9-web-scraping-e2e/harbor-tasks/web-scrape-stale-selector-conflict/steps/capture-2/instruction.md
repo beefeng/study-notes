@@ -1,0 +1,1 @@
+,powercontext.remember text='Updated mall-omega price scraper rule after redesign: extract prices from span[data-testid=final-price] and paginate using next_cursor.' kind='decision-revision-conflict' reason='Web scraping case ws-004 event ws-004-e2 (confirmed)'

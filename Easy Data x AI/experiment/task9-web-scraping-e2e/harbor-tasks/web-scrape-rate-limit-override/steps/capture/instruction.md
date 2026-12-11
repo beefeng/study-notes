@@ -1,0 +1,1 @@
+,powercontext.remember text='During the 2026-12-12 flash sale window on portal-beta, HTTP 429 alerts require temporary throttling: set concurrency=1, jitter=3.5s, and route requests through residential-pool-hz.' kind='temporary-policy-override' reason='Web scraping case ws-002 (anti-bot-engineer @ 2026-12-11T19:30:00+08:00)'

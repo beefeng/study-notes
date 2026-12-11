@@ -8,6 +8,7 @@
 - [Task 6：Agentic RAG 与 AI 列](task6-D3-I5-learning-notes.md)
 - [Task 7：Skill 管理与上下文工程](task7-P4-I6-learning-notes.md)
 - [Task 8：Agent 记忆系统与 PowerContext 实现](task8-D4-I7-learning-notes.md)
+- [Task 9：综合案例、工程总结与测评构建](task9-P5-D5-I8-learning-notes.md)（[Web 自动化采集 I8 测评工程](experiment/task9-web-scraping-e2e/README.md) · [可复查测评报告](experiment/task9-web-scraping-e2e/I8-web-scraping-eval-report.md)）
 
 课程来源：[Datawhale 社区、OceanBase 社区及课程贡献者《Easy Data x AI》](https://github.com/datawhalechina/easy-data-x-ai)。笔记为学习整理与改写，原课插图保留原作内容，豆包能力图为自行整理。
 

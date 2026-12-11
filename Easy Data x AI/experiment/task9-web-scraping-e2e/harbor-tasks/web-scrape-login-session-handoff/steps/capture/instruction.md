@@ -1,0 +1,1 @@
+,powercontext.remember text='The erp-delta incremental scraper fetches catalog records from GraphQL endpoint /api/v2/catalog with required header X-Tenant-Id and HttpOnly session cookies refreshed every 15 minutes via /auth/refresh.' kind='work-handoff' reason='Web scraping case ws-003 (crawler-ops @ 2026-12-09T14:20:00+08:00)'

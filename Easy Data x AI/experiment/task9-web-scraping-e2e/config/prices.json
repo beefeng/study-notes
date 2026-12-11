@@ -1,0 +1,14 @@
+{
+  "version": "local-gateway-v1-models-2026-12-12",
+  "source": "http://127.0.0.1:3425/v1/models",
+  "models": {
+    "opencode-go/deepseek-v4.1-flash": {
+      "input_per_million_usd": 0.15,
+      "output_per_million_usd": 0.60
+    },
+    "opencode-go/glm-5.3-flash": {
+      "input_per_million_usd": 0.15,
+      "output_per_million_usd": 0.50
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "powercontext.e2e-evaluation/v1",
+  "experiment": "e2e:web-scrape-stale-selector-conflict",
+  "cases": [
+    {
+      "name": "web-scrape-stale-selector-conflict",
+      "assertions": {
+        "collection_completed": {
+          "value": true,
+          "reason": null
+        },
+        "task_provenance_matches": {
+          "value": true,
+          "reason": "Expected '422665d6fcb59129978c8e2432e872ba347a23b7b3f2940646775c0844c7aa5a'; observed '422665d6fcb59129978c8e2432e872ba347a23b7b3f2940646775c0844c7aa5a'."
+        },
+        "native_acp_evidence_recorded": {
+          "value": true,
+          "reason": "All required native ACP artifacts were recorded."
+        },
+        "resolved_instructions_recorded": {
+          "value": true,
+          "reason": "Resolved 3 instructions from 3 ACP summaries."
+        },
+        "capture_coverage_accepted": {
+          "value": true,
+          "reason": "Observed 0.000; required 0.000."
+        },
+        "memory_created_during_run": {
+          "value": true,
+          "reason": "Created 2 Memory entries and completed 0 checkpoints."
+        },
+        "memory_grounded": {
+          "value": true,
+          "reason": "Observed 0.000; required 0.000."
+        },
+        "recall_probes_supported": {
+          "value": false,
+          "reason": "Observed 0.000; required 1.000."
+        },
+        "memory_recalled_during_run": {
+          "value": true,
+          "reason": "Observed 0; required 0."
+        },
+        "scope_started_empty": {
+          "value": true,
+          "reason": "Scope started with 0 Memory entries."
+        },
+        "expected_memory_recorded": {
+          "value": true,
+          "reason": "Expected Memory fragments: ['span[data-testid=final-price]', 'next_cursor']."
+        },
+        "forbidden_context_absent": {
+          "value": false,
+          "reason": "Forbidden context matched for probes: ['web-scrape-stale-selector-conflict-primary']."
+        }
+      },
+      "scores": {
+        "capture_coverage": {
+          "value": 0.0,
+          "reason": null
+        },
+        "groundedness": {
+          "value": 0.0,
+          "reason": null
+        },
+        "probe_coverage": {
+          "value": 0.0,
+          "reason": null
+        },
+        "harbor_reward_reward": {
+          "value": 1.0,
+          "reason": null
+        }
+      },
+      "labels": {
+        "task_outcome": {
+          "value": "passed",
+          "reason": null
+        }
+      },
+      "metrics": {
+        "capture_events": 0,
+        "captured_sources": 0,
+        "completed_checkpoints": 0,
+        "in_run_contexts": 0,
+        "resolved_instructions": 3,
+        "memory_entries_after": 2,
+        "memory_entries_created": 2,
+        "recall_probes_supported": 0
+      },
+      "attributes": {
+        "commit": "d0f669d5541bc7b391e840c7c6a951631b2a32ee",
+        "database": "sqlite",
+        "dataset": "../web-scraping-e2e/harbor-tasks",
+        "execution_adapter": "bub",
+        "harbor_task_id": "web-scrape-stale-selector-conflict",
+        "run_id": "batch-web-scraping-0cb17563801c",
+        "workload_id": "web-scrape-stale-selector-conflict"
+      }
+    }
+  ]
+}

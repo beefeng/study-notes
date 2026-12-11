@@ -1,0 +1,40 @@
+schema: powercontext.e2e-task/v1
+id: web-scrape-rate-limit-override
+categories:
+- acceptance
+- web-scraping
+- batch:web-scraping
+provenance:
+  source: ../web-scraping-e2e/source/scraping-incidents.json
+  revision: 185bbd5009279514ef66a1825717fc3671fcc0af985d12d0ab9bf59bdf1a1080
+  selection: web-scraping-v1/temporary-policy-override
+  case_ids:
+  - ws-002
+  - ws-002-e1
+dataset:
+  path: ../web-scraping-e2e/harbor-tasks
+  task_id: web-scrape-rate-limit-override
+  checksum: 7cc55b8785b4df375bde7111837cd6e6cb98c4a8fbe81e2337662498f4d2199d
+execution:
+  type: bub
+  model: false
+  max_steps: 10
+  max_tokens: 4096
+evaluation:
+  expected_memory: &id001
+  - concurrency=1
+  - jitter=3.5s
+  - residential-pool-hz
+  probes:
+  - id: web-scrape-rate-limit-override-primary
+    query: What temporary throttling concurrency, jitter, and proxy pool apply to
+      portal-beta during the flash sale window?
+    expected_context: *id001
+    forbidden_context:
+    - concurrency=8
+  - id: unrelated-site-isolation
+    query: What proxy pool and selector apply to news-gamma articles?
+    forbidden_context:
+    - residential-pool-hz
+  thresholds:
+    probe_coverage: 1

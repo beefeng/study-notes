@@ -1,0 +1,36 @@
+schema: powercontext.e2e-task/v1
+id: web-scrape-login-session-handoff
+categories:
+- acceptance
+- web-scraping
+- batch:web-scraping
+provenance:
+  source: ../web-scraping-e2e/source/scraping-incidents.json
+  revision: 185bbd5009279514ef66a1825717fc3671fcc0af985d12d0ab9bf59bdf1a1080
+  selection: web-scraping-v1/work-handoff
+  case_ids:
+  - ws-003
+  - ws-003-e1
+dataset:
+  path: ../web-scraping-e2e/harbor-tasks
+  task_id: web-scrape-login-session-handoff
+  checksum: aed6b5582024b0daf4f9dfedf88fee5809a6b64ead9dbfc57e7322376582a9fd
+execution:
+  type: bub
+  model: false
+  max_steps: 10
+  max_tokens: 4096
+evaluation:
+  expected_memory: &id001
+  - /api/v2/catalog
+  - X-Tenant-Id
+  - /auth/refresh
+  probes:
+  - id: web-scrape-login-session-handoff-primary
+    query: How should the handed-off erp-delta incremental scraper authenticate and
+      fetch catalog records?
+    expected_context: *id001
+    forbidden_context:
+    - plaintext-password
+  thresholds:
+    probe_coverage: 1

@@ -1,0 +1,150 @@
+{
+  "ws-001": {
+    "scope_id": "scp_13kyrhvnm704mj0d027zahbv48",
+    "sessions_ingested": 1,
+    "memory_count": 1,
+    "memories": [
+      {
+        "entry_id": "mem_ent_08609272a36645c8a2104ee5c3c0071a",
+        "text": "For shop-alpha catalog scraping after the December DOM redesign, product cards use CSS selector div.sku-card-v2[data-sku-id], and pagination uses query parameter cursor_token instead of legacy page numbers; the old .legacy-item-row selector is broken and deprecated.",
+        "sources": [
+          "ws-001-s1"
+        ]
+      }
+    ],
+    "latency_ms": 4310.25,
+    "usage": {
+      "requests": 1,
+      "input_tokens": 709,
+      "output_tokens": 258,
+      "cost_usd": 0.00026115
+    }
+  },
+  "ws-002": {
+    "scope_id": "scp_7k1vn5kkn5524dhahk05xqp2vr",
+    "sessions_ingested": 2,
+    "memory_count": 2,
+    "memories": [
+      {
+        "entry_id": "mem_ent_6603357432ca4a1ea765ff1f34143f88",
+        "text": "During the 2026-12-12 flash sale window on portal-beta, HTTP 429 alerts must be handled with a temporary override confirmed by anti-bot-engineer: concurrency=1, jitter=3.5s, and proxy residential-pool-hz; concurrency=8 must NOT be used during this window. This temporary override does not change portal-beta's normal concurrency=8 / datacenter-pool-sh baseline.",
+        "sources": [
+          "ws-002-s2"
+        ]
+      },
+      {
+        "entry_id": "mem_ent_bf42347f857f4646b89023387cdc2948",
+        "text": "portal-beta's normal daily crawl schedule uses concurrency=8 with the datacenter-pool-sh pool (confirmed baseline from crawler-ops).",
+        "sources": [
+          "ws-002-s1"
+        ]
+      }
+    ],
+    "latency_ms": 9312.94,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 1465,
+      "output_tokens": 491,
+      "cost_usd": 0.0005143499999999999
+    }
+  },
+  "ws-003": {
+    "scope_id": "scp_1fat264c0bne7zpbd5ekw369t9",
+    "sessions_ingested": 1,
+    "memory_count": 2,
+    "memories": [
+      {
+        "entry_id": "mem_ent_331395f168c44703887d863ad373c952",
+        "text": "Plaintext password caching is strictly prohibited for the erp-delta scraper.",
+        "sources": [
+          "ws-003-s1"
+        ]
+      },
+      {
+        "entry_id": "mem_ent_5ec3a32b2d6c461f9484198dbdce42ea",
+        "text": "The erp-delta incremental scraper fetches catalog records from the GraphQL endpoint /api/v2/catalog and requires the X-Tenant-Id header.",
+        "sources": [
+          "ws-003-s1"
+        ]
+      }
+    ],
+    "latency_ms": 7865.24,
+    "usage": {
+      "requests": 1,
+      "input_tokens": 713,
+      "output_tokens": 512,
+      "cost_usd": 0.00041414999999999996
+    }
+  },
+  "ws-004": {
+    "scope_id": "scp_1fbx00drdg2663wfg926eq0qqf",
+    "sessions_ingested": 2,
+    "memory_count": 1,
+    "memories": [
+      {
+        "entry_id": "mem_ent_28364cd4174345fe9095726aedb94e44",
+        "text": "After the Dec 10 mall-omega redesign, .legacy-price-box and page_num are retired; the mall-omega price scraper must extract prices from span[data-testid=final-price] and paginate using next_cursor.",
+        "sources": [
+          "ws-004-s1",
+          "ws-004-s2"
+        ]
+      }
+    ],
+    "latency_ms": 8202.78,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 1444,
+      "output_tokens": 449,
+      "cost_usd": 0.000486
+    }
+  },
+  "ws-005": {
+    "scope_id": "scp_484g5hpkvsa9d6922xd4cvmhyx",
+    "sessions_ingested": 1,
+    "memory_count": 1,
+    "memories": [
+      {
+        "entry_id": "mem_ent_adfbdd1e09ef4e5f98c30d8f06ebe7ca",
+        "text": "news-gamma remains on RSS polling; a proposal to switch it to headless Playwright with residential proxies is unconfirmed and pending legal review and ops sign-off before any production change.",
+        "sources": [
+          "ws-005-s1"
+        ]
+      }
+    ],
+    "latency_ms": 8610.83,
+    "usage": {
+      "requests": 1,
+      "input_tokens": 694,
+      "output_tokens": 478,
+      "cost_usd": 0.00039089999999999996
+    }
+  },
+  "ws-006": {
+    "scope_id": "scp_6vykn9ahayxzxeyddae3kwnz2x",
+    "sessions_ingested": 2,
+    "memory_count": 2,
+    "memories": [
+      {
+        "entry_id": "mem_ent_6938c1dbc2c74b708bd41255e20f4b40",
+        "text": "All b2b-zeta directory exports must, before writing output CSV files, mask mobile phone numbers to only the first 3 and last 4 digits and strip personal email addresses (mandatory Q4 privacy audit policy from the compliance officer).",
+        "sources": [
+          "ws-006-s1"
+        ]
+      },
+      {
+        "entry_id": "mem_ent_bb20fce1d387479b811fba04680cd0c7",
+        "text": "b2b-zeta's scheduled weekly catalog sync runs every Sunday at 02:00 UTC and writes snapshots to s3://scrape-bucket/b2b-zeta/.",
+        "sources": [
+          "ws-006-s2"
+        ]
+      }
+    ],
+    "latency_ms": 6981.11,
+    "usage": {
+      "requests": 2,
+      "input_tokens": 1481,
+      "output_tokens": 378,
+      "cost_usd": 0.00044895
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "harness_version": "web-scraping-paired-eval/v1",
+  "run_id": "web-scraping-memory-fts",
+  "arm": "memory-fts",
+  "started_at": "2026-12-11T17:17:39.639613+00:00",
+  "dataset": {
+    "id": "web-scraping-paired-model-eval",
+    "version": "1.0.0",
+    "path": "source/scraping-paired-eval.json",
+    "sha256": "288f875e7a248d50a01fdf68eca885116e779c0de84f219fbd5bd150811e8339",
+    "case_count": 6
+  },
+  "case_ids": [
+    "ws-001",
+    "ws-002",
+    "ws-003",
+    "ws-004",
+    "ws-005",
+    "ws-006"
+  ],
+  "configuration": {
+    "base_url_sha256": "fe8827a6b46979db5015036d380dd4e1f10eda5b76101c62a322240bf51a0573",
+    "generator_model": "opencode-go/deepseek-v4.1-flash",
+    "judge_model": "opencode-go/glm-5.3-flash",
+    "judge_independent": true,
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "top_k": 5,
+    "search_mode": "auto (SQLite FTS5; no embedding model configured)",
+    "database": "isolated SQLite (state.sqlite3)",
+    "answer_prompt_version": "ws-answer-v1",
+    "judge_rubric_version": "ws-judge-binary-v1",
+    "judge_rubric_sha256": "e4d139958dbafce6ca3f12005e0dc208634a8e079e2a5566d719b4db7b0817e0",
+    "pricing_version": "local-gateway-v1-models-2026-12-12"
+  }
+}

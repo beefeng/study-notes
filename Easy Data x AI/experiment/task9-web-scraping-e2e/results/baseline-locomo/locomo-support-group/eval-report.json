@@ -1,0 +1,98 @@
+{
+  "schema": "powercontext.e2e-evaluation/v1",
+  "experiment": "e2e:locomo-support-group",
+  "cases": [
+    {
+      "name": "locomo-support-group",
+      "assertions": {
+        "collection_completed": {
+          "value": true,
+          "reason": null
+        },
+        "task_provenance_matches": {
+          "value": true,
+          "reason": "Expected 'f1bdfa62f960e3a749b84c19e3cb7661bb3ab0d4ba049547efdbcfb870db18fa'; observed 'f1bdfa62f960e3a749b84c19e3cb7661bb3ab0d4ba049547efdbcfb870db18fa'."
+        },
+        "native_acp_evidence_recorded": {
+          "value": false,
+          "reason": "Missing native ACP artifacts: ['acp-events.jsonl', 'acp-summary.json', 'trajectory.json']."
+        },
+        "resolved_instructions_recorded": {
+          "value": false,
+          "reason": "Resolved 0 instructions from 0 ACP summaries."
+        },
+        "capture_coverage_accepted": {
+          "value": true,
+          "reason": "Observed 0.000; required 0.000."
+        },
+        "memory_created_during_run": {
+          "value": false,
+          "reason": "Created 0 Memory entries and completed 0 checkpoints."
+        },
+        "memory_grounded": {
+          "value": true,
+          "reason": "Observed 0.000; required 0.000."
+        },
+        "recall_probes_supported": {
+          "value": false,
+          "reason": "Observed 0.000; required 1.000."
+        },
+        "memory_recalled_during_run": {
+          "value": true,
+          "reason": "Observed 0; required 0."
+        },
+        "scope_started_empty": {
+          "value": true,
+          "reason": "Scope started with 0 Memory entries."
+        },
+        "expected_memory_recorded": {
+          "value": false,
+          "reason": "Expected Memory fragments: ['LGBTQ support group', '7 May 2023']."
+        }
+      },
+      "scores": {
+        "capture_coverage": {
+          "value": 0.0,
+          "reason": null
+        },
+        "groundedness": {
+          "value": 0.0,
+          "reason": null
+        },
+        "probe_coverage": {
+          "value": 0.0,
+          "reason": null
+        },
+        "harbor_reward_reward": {
+          "value": 0.0,
+          "reason": null
+        }
+      },
+      "labels": {
+        "task_outcome": {
+          "value": "not_passed",
+          "reason": null
+        }
+      },
+      "metrics": {
+        "capture_events": 0,
+        "captured_sources": 0,
+        "completed_checkpoints": 0,
+        "in_run_contexts": 0,
+        "resolved_instructions": 0,
+        "memory_entries_after": 0,
+        "memory_entries_created": 0,
+        "recall_probes_supported": 0
+      },
+      "attributes": {
+        "commit": "d0f669d5541bc7b391e840c7c6a951631b2a32ee",
+        "database": "sqlite",
+        "dataset": "e2e/bub/harbor-tasks",
+        "execution_adapter": "bub",
+        "harbor_task_id": "locomo-support-group",
+        "run_id": "locomo-support-group-f8fc5089b16f",
+        "workload_id": "locomo-support-group"
+      }
+    }
+  ]
+}

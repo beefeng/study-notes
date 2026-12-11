@@ -1,0 +1,37 @@
+schema: powercontext.e2e-task/v1
+id: web-scrape-stale-selector-conflict
+categories:
+- acceptance
+- web-scraping
+- batch:web-scraping
+provenance:
+  source: ../web-scraping-e2e/source/scraping-incidents.json
+  revision: 185bbd5009279514ef66a1825717fc3671fcc0af985d12d0ab9bf59bdf1a1080
+  selection: web-scraping-v1/decision-revision-conflict
+  case_ids:
+  - ws-004
+  - ws-004-e1
+  - ws-004-e2
+dataset:
+  path: ../web-scraping-e2e/harbor-tasks
+  task_id: web-scrape-stale-selector-conflict
+  checksum: 422665d6fcb59129978c8e2432e872ba347a23b7b3f2940646775c0844c7aa5a
+execution:
+  type: bub
+  model: false
+  max_steps: 10
+  max_tokens: 4096
+evaluation:
+  expected_memory: &id001
+  - span[data-testid=final-price]
+  - next_cursor
+  probes:
+  - id: web-scrape-stale-selector-conflict-primary
+    query: What current price selector and pagination parameter should the mall-omega
+      price scraper use?
+    expected_context: *id001
+    forbidden_context:
+    - .legacy-price-box
+    - page_num
+  thresholds:
+    probe_coverage: 1

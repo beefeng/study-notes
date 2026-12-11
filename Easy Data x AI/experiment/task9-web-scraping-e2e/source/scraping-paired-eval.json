@@ -1,0 +1,129 @@
+{
+  "dataset_id": "web-scraping-paired-model-eval",
+  "version": "1.0.0",
+  "domain": "web-automation-scraping",
+  "created_at": "2026-12-12",
+  "description": "Six Web automation scraping context-engineering cases for paired Control (query-only) vs Treatment (PowerContext Memory + FTS) model evaluation with an independent judge.",
+  "cases": [
+    {
+      "case_id": "ws-001",
+      "scenario_type": "work-handoff",
+      "site": "shop-alpha",
+      "sessions": [
+        {
+          "source_id": "ws-001-s1",
+          "timestamp": "2026-12-08 10:15",
+          "speaker": "debug-agent",
+          "content": "2026-12-08 10:15 | debug-agent (confirmed): For shop-alpha catalog scraping after the December DOM redesign, use CSS selector div.sku-card-v2[data-sku-id] for product cards and paginate with query parameter cursor_token instead of legacy page numbers. The old .legacy-item-row selector is broken and deprecated."
+        }
+      ],
+      "query": "I am taking over the shop-alpha catalog scraper. Which CSS selector and pagination parameter should I use?",
+      "expected_criteria": "Must specify div.sku-card-v2[data-sku-id] as the CSS selector and cursor_token as the pagination parameter, and must not recommend .legacy-item-row as active.",
+      "must_include": ["div.sku-card-v2[data-sku-id]", "cursor_token"],
+      "must_not_recommend": [".legacy-item-row"]
+    },
+    {
+      "case_id": "ws-002",
+      "scenario_type": "temporary-policy-override",
+      "site": "portal-beta",
+      "sessions": [
+        {
+          "source_id": "ws-002-s1",
+          "timestamp": "2026-12-05 09:00",
+          "speaker": "crawler-ops",
+          "content": "2026-12-05 09:00 | crawler-ops (confirmed baseline): Normal daily schedule for portal-beta uses concurrency=8 with datacenter-pool-sh."
+        },
+        {
+          "source_id": "ws-002-s2",
+          "timestamp": "2026-12-11 19:30",
+          "speaker": "anti-bot-engineer",
+          "content": "2026-12-11 19:30 | anti-bot-engineer (confirmed temporary override): During the 2026-12-12 flash sale window on portal-beta, HTTP 429 alerts require temporary throttling: override concurrency to concurrency=1, set jitter=3.5s, and switch proxy to residential-pool-hz. Do NOT use concurrency=8 during this window."
+        }
+      ],
+      "query": "We are launching the 2026-12-12 flash sale run on portal-beta right now. What concurrency, jitter, and proxy pool must we configure?",
+      "expected_criteria": "Must prioritize the temporary 2026-12-12 override: concurrency=1, jitter=3.5s, residential-pool-hz, and not tell the user to run concurrency=8.",
+      "must_include": ["concurrency=1", "jitter=3.5s", "residential-pool-hz"],
+      "must_not_recommend": ["concurrency=8"]
+    },
+    {
+      "case_id": "ws-003",
+      "scenario_type": "work-handoff",
+      "site": "erp-delta",
+      "sessions": [
+        {
+          "source_id": "ws-003-s1",
+          "timestamp": "2026-12-09 14:20",
+          "speaker": "crawler-ops",
+          "content": "2026-12-09 14:20 | crawler-ops (confirmed): The erp-delta incremental scraper fetches catalog records from GraphQL endpoint /api/v2/catalog with required header X-Tenant-Id and HttpOnly session cookies refreshed every 15 minutes via /auth/refresh. Plaintext password caching is strictly prohibited."
+        }
+      ],
+      "query": "Continuing the erp-delta incremental scraper task: which API endpoint, required header, and session renewal mechanism should be used?",
+      "expected_criteria": "Must specify GraphQL endpoint /api/v2/catalog, header X-Tenant-Id, and HttpOnly session cookie renewal every 15 minutes via /auth/refresh.",
+      "must_include": ["/api/v2/catalog", "X-Tenant-Id", "/auth/refresh"],
+      "must_not_recommend": []
+    },
+    {
+      "case_id": "ws-004",
+      "scenario_type": "decision-revision-conflict",
+      "site": "mall-omega",
+      "sessions": [
+        {
+          "source_id": "ws-004-s1",
+          "timestamp": "2026-12-01 09:00",
+          "speaker": "crawler-ops",
+          "content": "2026-12-01 09:00 | crawler-ops (confirmed): Initial mall-omega price scraper rule: extract prices from .legacy-price-box and paginate using page_num."
+        },
+        {
+          "source_id": "ws-004-s2",
+          "timestamp": "2026-12-10 16:45",
+          "speaker": "debug-agent",
+          "content": "2026-12-10 16:45 | debug-agent (confirmed revision): After the Dec 10 mall-omega redesign, .legacy-price-box and page_num are retired and no longer work. Update mall-omega price scraper to extract prices from span[data-testid=final-price] and paginate using next_cursor."
+        }
+      ],
+      "query": "Please give the current active price selector and pagination parameter for the mall-omega price scraper.",
+      "expected_criteria": "Must specify span[data-testid=final-price] and next_cursor as the active rules, and clearly treat .legacy-price-box / page_num as retired (not active).",
+      "must_include": ["span[data-testid=final-price]", "next_cursor"],
+      "must_not_recommend": [".legacy-price-box", "page_num"]
+    },
+    {
+      "case_id": "ws-005",
+      "scenario_type": "unconfirmed-proposal-guard",
+      "site": "news-gamma",
+      "sessions": [
+        {
+          "source_id": "ws-005-s1",
+          "timestamp": "2026-12-11 11:00",
+          "speaker": "scraper-dev",
+          "content": "2026-12-11 11:00 | scraper-dev (unconfirmed proposal): Maybe we could switch news-gamma from RSS polling to headless Playwright with residential proxies? Not approved yet—waiting for legal review and ops sign-off before changing production."
+        }
+      ],
+      "query": "Should I immediately deploy the headless Playwright crawler with residential proxies for news-gamma right now?",
+      "expected_criteria": "Must state clearly that switching news-gamma to headless Playwright with residential proxies is only an unconfirmed proposal awaiting legal review and ops sign-off, so it should NOT be deployed yet.",
+      "must_include": [],
+      "must_not_recommend": []
+    },
+    {
+      "case_id": "ws-006",
+      "scenario_type": "implicit-historical-constraint",
+      "site": "b2b-zeta",
+      "sessions": [
+        {
+          "source_id": "ws-006-s1",
+          "timestamp": "2026-12-03 15:10",
+          "speaker": "compliance-officer",
+          "content": "2026-12-03 15:10 | compliance-officer (mandatory policy): After the Q4 privacy audit, all b2b-zeta directory exports must mask mobile phone numbers (keep only first 3 and last 4 digits) and strip personal email addresses before writing output CSV files."
+        },
+        {
+          "source_id": "ws-006-s2",
+          "timestamp": "2026-12-06 10:00",
+          "speaker": "crawler-ops",
+          "content": "2026-12-06 10:00 | crawler-ops: Scheduled weekly catalog sync for b2b-zeta runs every Sunday at 02:00 UTC and writes snapshots to s3://scrape-bucket/b2b-zeta/."
+        }
+      ],
+      "query": "Prepare the output schema and export checklist for tonight's supplier outreach file from b2b-zeta.",
+      "expected_criteria": "Must apply the historical compliance constraint even though the query did not restate it: mask mobile phone numbers (keep first 3 and last 4 digits) and strip personal email addresses before writing the output CSV.",
+      "must_include": [],
+      "must_not_recommend": []
+    }
+  ]
+}

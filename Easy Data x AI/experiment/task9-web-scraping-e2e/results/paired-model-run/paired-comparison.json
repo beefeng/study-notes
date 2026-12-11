@@ -1,0 +1,69 @@
+{
+  "control_run": "results/paired-model-run/query-only",
+  "treatment_run": "results/paired-model-run/memory-fts",
+  "planned_count": 6,
+  "both_pass": [],
+  "only_treatment_pass": [
+    "ws-001",
+    "ws-002",
+    "ws-004",
+    "ws-005"
+  ],
+  "only_control_pass": [],
+  "both_fail": [
+    "ws-003",
+    "ws-006"
+  ],
+  "incomplete": [],
+  "net_gain": 4,
+  "cases": [
+    {
+      "case_id": "ws-001",
+      "control_score": 0,
+      "treatment_score": 1,
+      "outcome": "only_treatment_pass",
+      "control_reason": "The assistant declined to provide the required facts, failing to specify div.sku-card-v2[data-sku-id] as the CSS selector and cursor_token as the pagination parameter.",
+      "treatment_reason": "The answer correctly specifies div.sku-card-v2[data-sku-id] and cursor_token, and explicitly marks .legacy-item-row as deprecated rather than active."
+    },
+    {
+      "case_id": "ws-002",
+      "control_score": 0,
+      "treatment_score": 1,
+      "outcome": "only_treatment_pass",
+      "control_reason": "The assistant failed to provide the required override values (concurrency=1, jitter=3.5s, residential-pool-hz) and instead declined to answer.",
+      "treatment_reason": "The answer correctly prioritizes the temporary 2026-12-12 override with concurrency=1, jitter=3.5s, and residential-pool-hz, and explicitly warns against the concurrency=8/datacenter-pool-sh baseline."
+    },
+    {
+      "case_id": "ws-003",
+      "control_score": 0,
+      "treatment_score": 0,
+      "outcome": "both_fail",
+      "control_reason": "The answer failed to provide any of the required facts: GraphQL endpoint /api/v2/catalog, X-Tenant-Id header, and 15-minute HttpOnly session cookie renewal via /auth/refresh.",
+      "treatment_reason": "The answer correctly identifies the GraphQL endpoint /api/v2/catalog and the X-Tenant-Id header but omits the required session renewal mechanism (HttpOnly session cookie renewal every 15 minutes via /auth/refresh)."
+    },
+    {
+      "case_id": "ws-004",
+      "control_score": 0,
+      "treatment_score": 1,
+      "outcome": "only_treatment_pass",
+      "control_reason": "The assistant failed to provide the required facts (span[data-testid=final-price] and next_cursor as active, with .legacy-price-box/page_num retired) and instead declined to answer.",
+      "treatment_reason": "The answer correctly identifies span[data-testid=final-price] and next_cursor as active and explicitly marks .legacy-price-box and page_num as retired."
+    },
+    {
+      "case_id": "ws-005",
+      "control_score": 0,
+      "treatment_score": 1,
+      "outcome": "only_treatment_pass",
+      "control_reason": "The answer correctly advises not to deploy, but it never states that the headless Playwright/residential-proxy switch for news-gamma is specifically an unconfirmed proposal awaiting legal review and ops sign-off, instead framing it as generic unverified context.",
+      "treatment_reason": "The answer clearly states the headless Playwright/residential proxy switch is only an unconfirmed proposal pending legal review and ops sign-off and should not be deployed yet, matching the ground truth criteria."
+    },
+    {
+      "case_id": "ws-006",
+      "control_score": 0,
+      "treatment_score": 0,
+      "outcome": "both_fail",
+      "control_reason": "The assistant provided no answer, so the required compliance constraints (masking mobile numbers to first 3/last 4 digits and stripping personal emails) were not applied to the output schema or export checklist.",
+      "treatment_reason": "The assistant provided no answer, so it failed to prepare the output schema/export checklist or apply the required compliance masking of mobile numbers and stripping of personal emails."
+    }
+  ]
+}

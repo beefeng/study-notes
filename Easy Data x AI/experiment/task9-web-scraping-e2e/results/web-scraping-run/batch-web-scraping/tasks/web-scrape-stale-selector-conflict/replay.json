@@ -1,0 +1,195 @@
+{
+  "schema": "powercontext.e2e-evidence/v1",
+  "run_id": "batch-web-scraping-0cb17563801c",
+  "environment": {
+    "commit": "d0f669d5541bc7b391e840c7c6a951631b2a32ee",
+    "database": "sqlite",
+    "adapter_version": "0.4.2",
+    "adapter_protocol_version": "0.0.2",
+    "agent_model": null,
+    "started_at": "2026-12-11T17:21:01.536730Z",
+    "finished_at": "2026-12-11T17:26:06.156086Z"
+  },
+  "task": {
+    "schema": "powercontext.e2e-task/v1",
+    "id": "web-scrape-stale-selector-conflict",
+    "categories": [
+      "acceptance",
+      "web-scraping",
+      "batch:web-scraping"
+    ],
+    "provenance": {
+      "source": "../web-scraping-e2e/source/scraping-incidents.json",
+      "revision": "185bbd5009279514ef66a1825717fc3671fcc0af985d12d0ab9bf59bdf1a1080",
+      "selection": "web-scraping-v1/decision-revision-conflict",
+      "case_ids": [
+        "ws-004",
+        "ws-004-e1",
+        "ws-004-e2"
+      ]
+    },
+    "dataset": {
+      "path": "../web-scraping-e2e/harbor-tasks",
+      "name": null,
+      "version": null,
+      "task_id": "web-scrape-stale-selector-conflict",
+      "checksum": "422665d6fcb59129978c8e2432e872ba347a23b7b3f2940646775c0844c7aa5a"
+    },
+    "execution": {
+      "type": "bub",
+      "model": false,
+      "max_steps": 10,
+      "max_tokens": 4096
+    },
+    "evaluation": {
+      "capture_events": false,
+      "checkpoint_every_events": 5,
+      "max_event_bytes": 8192,
+      "require_checkpoint": false,
+      "expected_memory": [
+        "span[data-testid=final-price]",
+        "next_cursor"
+      ],
+      "probes": [
+        {
+          "id": "web-scrape-stale-selector-conflict-primary",
+          "query": "What current price selector and pagination parameter should the mall-omega price scraper use?",
+          "expected_context": [
+            "span[data-testid=final-price]",
+            "next_cursor"
+          ],
+          "forbidden_context": [
+            ".legacy-price-box",
+            "page_num"
+          ]
+        }
+      ],
+      "thresholds": {
+        "capture_coverage": 0.0,
+        "groundedness": 0.0,
+        "probe_coverage": 1.0,
+        "minimum_in_run_contexts": 0
+      }
+    }
+  },
+  "status": "completed",
+  "errors": [],
+  "harbor": {
+    "job_id": "ef1784c5-7900-4bf8-a707-95778cbc0c08",
+    "trial_name": "batch-web-scraping-c5bc5410f0d5__NjjcRib",
+    "trial_uri": "file:///workspace/task9-web-scraping-e2e/results/web-scraping-run/batch-web-scraping/harbor-jobs/batch-web-scraping-0cb17563801c/batch-web-scraping-c5bc5410f0d5__NjjcRib",
+    "task_checksum": "c44b79916b6c725fba59b731090f7c731de1b09d5ce079afe51b15a424571a7c",
+    "source_task_checksum": "422665d6fcb59129978c8e2432e872ba347a23b7b3f2940646775c0844c7aa5a",
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception_type": null,
+    "exception_message": null,
+    "started_at": "2026-12-11T17:21:01.660228Z",
+    "finished_at": "2026-12-11T17:26:05.875144Z"
+  },
+  "capture_records": [],
+  "native_artifacts": [
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-1/agent/acp-events.jsonl",
+      "sha256": "55529a855c8b9cd24cadcc44e916a15e0ee954f94be9f138de8c9159d80b9714",
+      "bytes": 413
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-1/agent/acp-summary.json",
+      "sha256": "28383ca9ebc6f7b3e97f45f6fce76389adb5dfb8ff1f2823c739e3609caa2e37",
+      "bytes": 69076
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-1/agent/trajectory.json",
+      "sha256": "b1076f2e46c167c7588126ab6798ed53cac36951501d8308642c0b91c1bca069",
+      "bytes": 1191
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-2/agent/acp-events.jsonl",
+      "sha256": "d5bc9bbb96591808520972580b029ca74c393c3e639a81b93aa6765d31d69887",
+      "bytes": 443
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-2/agent/acp-summary.json",
+      "sha256": "654744486001dcdcddf7df3cb3ec322bca1d2fea08623a5cc2bb0bd6a86ad91c",
+      "bytes": 69105
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-capture-2/agent/trajectory.json",
+      "sha256": "c43dc7bde19bb4fb33e530ab23d456fa48de6822784bad6c1d660239a23dcdb0",
+      "bytes": 1250
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-recall/agent/acp-events.jsonl",
+      "sha256": "d7c9103b757c13cad2eb602089c54c4ed4d8a9f1a076c63375bab8912d64bff4",
+      "bytes": 1402
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-recall/agent/acp-summary.json",
+      "sha256": "e2824ff223b0f39547b17b17630f4c1111db49a36d0efbbad1c2179d296e1edc",
+      "bytes": 68967
+    },
+    {
+      "name": "steps/web-scrape-stale-selector-conflict-recall/agent/trajectory.json",
+      "sha256": "177b1fbc086e8ed7c5c92fa27dd5c1f6c371f447b01c425d86a708f83f57c45f",
+      "bytes": 2071
+    }
+  ],
+  "resolved_instructions": [
+    {
+      "step": "web-scrape-stale-selector-conflict-capture-1",
+      "artifact": "steps/web-scrape-stale-selector-conflict-capture-1/agent/acp-summary.json",
+      "content": ",powercontext.remember text='Initial mall-omega price scraper rule: extract prices from .legacy-price-box and paginate using page_num.' kind='decision-revision-conflict' reason='Web scraping case ws-004 event ws-004-e1 (superseded)'\n",
+      "sha256": "fc151aeadbadef03979fc2f744d90208d3ec85b28e2d22f62d2722dffb122134"
+    },
+    {
+      "step": "web-scrape-stale-selector-conflict-capture-2",
+      "artifact": "steps/web-scrape-stale-selector-conflict-capture-2/agent/acp-summary.json",
+      "content": ",powercontext.remember text='Updated mall-omega price scraper rule after redesign: extract prices from span[data-testid=final-price] and paginate using next_cursor.' kind='decision-revision-conflict' reason='Web scraping case ws-004 event ws-004-e2 (confirmed)'\n",
+      "sha256": "8f8ea1f0e1e7477ecfe608719ebd550c0da9e9a3b5e6f726cfa5ff6236181914"
+    },
+    {
+      "step": "web-scrape-stale-selector-conflict-recall",
+      "artifact": "steps/web-scrape-stale-selector-conflict-recall/agent/acp-summary.json",
+      "content": ",powercontext.context query='What current price selector and pagination parameter should the mall-omega price scraper use?'\n",
+      "sha256": "774acd44e38503f5c7389b88c05104aab06bf415943891980562942f9951359a"
+    }
+  ],
+  "memory_before": {
+    "entries": []
+  },
+  "memory_after": {
+    "entries": [
+      {
+        "entry_id": "mem_ent_1c804f1a33e0437d84d5b088df308b64",
+        "entry_version_id": "mem_ver_6b73f2d24d7b42b79edd457dbd54819f",
+        "version": 1,
+        "kind": "decision-revision-conflict",
+        "text": "Updated mall-omega price scraper rule after redesign: extract prices from span[data-testid=final-price] and paginate using next_cursor.",
+        "state": "active",
+        "source_refs": []
+      },
+      {
+        "entry_id": "mem_ent_f881a87fdb1f47e5a1f6a15bae39e23d",
+        "entry_version_id": "mem_ver_3ae40950bb344cc4baf2eef6024b43ac",
+        "version": 1,
+        "kind": "decision-revision-conflict",
+        "text": "Initial mall-omega price scraper rule: extract prices from .legacy-price-box and paginate using page_num.",
+        "state": "active",
+        "source_refs": []
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "web-scrape-stale-selector-conflict-primary",
+      "query": "What current price selector and pagination parameter should the mall-omega price scraper use?",
+      "prepared_context": {
+        "status": "ready",
+        "content": ""
+      },
+      "forbidden_context_matched": true
+    }
+  ]
+}
